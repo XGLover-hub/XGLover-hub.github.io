@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050812">
-<title>林宇杰 · Yujie Lin — 个人简历</title><meta name="description" content="中央财经大学投资学本科，滴滴与百度智能云 AI 战略分析实习。探索林宇杰的成长之路。">
+<title>林宇杰 · Yujie Lin — 世界书</title><meta name="description" content="中央财经大学投资学本科，滴滴 AI 战略分析、百度在线 ACG 百度智能云 AI 商业分析实习。探索林宇杰的成长之路。">
 <style>:root {
   color-scheme: dark;
   --p: 4.8vw;
@@ -2026,7 +2026,7 @@ body[data-stage='2'] #campus-views #angle {
 body[data-stage='1'][data-panel='story'] :is(header, footer) {
   visibility: hidden;
 }
-/* The rider can compare options without leaving the scene. */
+/* Whale illustration controls. */
 .pickup {
   margin: 18px 0 22px;
   padding: 17px;
@@ -2036,18 +2036,6 @@ body[data-stage='1'][data-panel='story'] :is(header, footer) {
   font-size: 13px;
   line-height: 1.48;
 }
-.try-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-.try-title span {
-  color: #aab5c4;
-  font-size: 11px;
-}
 .pickup button {
   display: block;
   font-size: 13px;
@@ -2055,60 +2043,6 @@ body[data-stage='1'][data-panel='story'] :is(header, footer) {
   height: auto;
   text-align: left;
   min-height: 38px;
-}
-.pickup .request button {
-  width: 100%;
-  padding: 7px 10px;
-  color: #b9c4d1;
-  border-radius: 9px;
-}
-.pickup .request button::before {
-  content: '○';
-  margin-right: 8px;
-  font-size: 11px;
-}
-.pickup .request [aria-pressed='true'] {
-  color: #ffdfc5;
-  background: #feac6819;
-}
-.pickup .request [aria-pressed='true']::before {
-  content: '●';
-  color: var(--accent);
-}
-.pickup .reply {
-  padding: 13px 0 10px;
-  border-top: 1px solid #ffffff16;
-  margin-top: 10px;
-  color: var(--accent);
-}
-.pickup .match {
-  display: flex;
-  gap: 9px;
-}
-.pickup .match button {
-  border: 1px solid #f6fbff29;
-  border-radius: 11px;
-  padding: 7px 15px;
-}
-.pickup .match [aria-pressed='true'] {
-  border-color: #fdb974bd;
-  color: #ffdec3;
-}
-.pickup .why {
-  color: #bdccda;
-  padding: 10px 1px 13px;
-}
-.pickup .dispatch {
-  width: 100%;
-  text-align: center;
-  background: #ffc182;
-  border-radius: 10px;
-  color: #35210f;
-  font-weight: 600;
-}
-.pickup[data-arrived] .dispatch {
-  background: #ffe3bf22;
-  color: #ffdaad;
 }
 @media (max-width: 1024px) and (orientation: portrait) {
   #panel:has(.pickup) {
@@ -2130,62 +2064,6 @@ body[data-stage='1'][data-panel='story'] :is(header, footer) {
 body[data-stage='2'][data-panel='story'] :is(header, footer) {
   visibility: hidden;
 }
-.prospect [hidden] {
-  display: none;
-}
-.prospect {
-  background: linear-gradient(145deg, #223e55ad, #10203788);
-  font-size: 14px;
-}
-.prospect .evidence,
-.prospect .detail {
-  color: #d1dfed;
-  line-height: 1.72;
-  margin: 10px 0 15px;
-}
-.prospect .dispatch {
-  background: #a3dcfa;
-  color: #112938;
-}
-.prospect :is(.schedule, .decide) {
-  display: flex;
-  gap: 6px;
-}
-.prospect .schedule {
-  padding: 4px;
-  background: #020e1e61;
-  border-radius: 12px;
-}
-.prospect :is(.schedule, .decide) button {
-  flex: 1;
-  text-align: center;
-  border-radius: 9px;
-  color: #c4d8e8;
-  min-height: 39px;
-}
-.prospect .schedule [aria-pressed='true'] {
-  background: #315877;
-  color: white;
-}
-.prospect .decide button {
-  border: 1px solid #9ad9fb52;
-}
-.prospect .decide [aria-pressed='true'] {
-  background: #a3dcfa;
-  color: #112938;
-}
-.prospect .verdict:not(:empty) {
-  margin: 12px 0 0;
-  color: #acdfff;
-  font-size: 13px;
-  line-height: 1.62;
-}
-.prospect .restart {
-  font-size: 12px;
-  color: #b5c6d5;
-  margin: 4px 0 -9px;
-}
-
 #open-cv {
   display: none;
 }
@@ -3313,17 +3191,333 @@ body:not(.fallback):not(.overview) header::before {
     display: none;
   }
 }
+/* Keep the job visible while the visitor is exploring its landmark. */
+@media (min-height: 550px) {
+  body:is([data-stage='1'], [data-stage='2']):not(.inspect) #info #sub {
+    display: block;
+    color: #f1e8de;
+    font-size: clamp(13px, 1.05vw, 16px);
+    margin: 8px 0 1px;
+    letter-spacing: 0.05em;
+  }
+}
+#panel[data-work] {
+  --ink: #fff4e6;
+  --gold: var(--accent);
+  --hint: #b4c0d0;
+  border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent);
+  background: linear-gradient(145deg, #182738f7, #08111efc 88%);
+}
+#panel[data-work] small {
+  font:
+    500 12px/1.5 'PingFang SC',
+    sans-serif;
+  color: var(--accent);
+  letter-spacing: 0.045em;
+}
+#panel[data-work] section > small {
+  display: block;
+  padding-right: 30px;
+}
+#panel[data-work] h2 {
+  margin-block: 13px;
+  font-family: 'Songti SC', STSong, serif;
+  color: var(--ink);
+  font-weight: 600;
+  text-wrap: balance;
+}
+#panel[data-work] .role {
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+#panel[data-work] .chapter-link {
+  padding: 15px 0;
+}
+#panel[data-work] .chapter-link small {
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+#panel[data-work] .chapter-link strong {
+  letter-spacing: 0.012em;
+  line-height: 1.5;
+}
+#panel[data-work] .insight {
+  border-top: 1px solid #c4d7e82e;
+  padding: 16px 0 0;
+  margin: 16px 0 0;
+}
+#panel[data-work] .insight h3 {
+  color: #e4eaf0;
+  font-size: 14px;
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+#panel[data-work] .modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+#panel[data-work] .modes button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #c4d7e82e;
+  min-height: 40px;
+  padding: 6px 2px;
+}
+#panel[data-work] .modes button[aria-pressed='true'] {
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 5px;
+  border-radius: 6px 6px 0 0;
+}
+#panel[data-work] .insight p {
+  color: #e2e9f2;
+  margin: 13px 0;
+}
+#panel[data-work] .case-result {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  margin-top: 17px;
+}
+.sample-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+.sample-options button {
+  flex: 1;
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  color: #c6cfdb;
+}
+.sample-options span {
+  font-size: 11px;
+  margin-left: 4px;
+  opacity: 0.83;
+}
+.sample-options [aria-pressed='true'] {
+  color: var(--accent);
+  background: #ffbb7712;
+  border-color: #ffbb7799;
+}
+#panel[data-work] .cta {
+  background: var(--accent);
+  color: #141d27;
+}
+@media (max-width: 1024px) and (orientation: portrait) {
+  #panel[data-work] {
+    max-height: 68dvh;
+  }
+  #panel[data-work] section {
+    padding: 21px 20px max(19px, env(safe-area-inset-bottom));
+  }
+  #panel[data-work] .chapter-link {
+    padding: 12px 0;
+  }
+  #panel[data-work] .chapter-link strong {
+    font-size: 15px;
+  }
+  #panel[data-work] h2 {
+    margin: 10px 0;
+    font-size: 22px;
+  }
+}
+
+/* One document, with the headings acting as links to the physical exhibits on screen. */
+.cv-id,
+.cv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.cv-head h4 {
+  margin: 0;
+  font-weight: 600;
+}
+.cv-head span {
+  font-weight: 400;
+}
+.cv-head time {
+  white-space: nowrap;
+}
+#panel[data-page='resume'] .cv-entry ul {
+  margin-block: 6px 0;
+}
+#panel[data-page='resume'] .cv-intro {
+  margin: 5px 0 0;
+}
+.read-case {
+  font-weight: 600;
+  text-align: left;
+}
+@media screen {
+  #panel[data-page='resume'] {
+    width: min(810px, 94vw);
+  }
+  .cv-id {
+    margin-right: 40px;
+    padding-bottom: 18px;
+    font-size: 13px;
+    color: #c6cfdb;
+  }
+  .cv-id h2 {
+    margin: 0;
+    font-family: 'Songti SC', serif;
+    color: white;
+  }
+  .cv-head span,
+  .cv-head time {
+    font-size: 13px;
+    color: #c6cfdb;
+  }
+  .cv-head {
+    line-height: 1.75;
+    margin-top: 14px;
+  }
+  .cv-head h4 {
+    font-size: 16px;
+  }
+  .cv-head h4 span {
+    display: inline-block;
+  }
+  #panel[data-page='resume'] h3 {
+    margin-top: 0;
+    color: #f6cc94;
+  }
+  #panel[data-page='resume'] b {
+    color: #e9edf2;
+    font-weight: 600;
+  }
+  #panel[data-page='resume'] li {
+    margin-block: 8px;
+  }
+  #panel[data-page='resume'] li::marker {
+    color: #728399;
+  }
+  .cv-intro {
+    font-size: 13px;
+    color: #adc1d0;
+  }
+  .read-case {
+    color: #f6cc94;
+  }
+  .read-case::after {
+    content: ' ↗';
+    font: 12px system-ui;
+  }
+  .read-case:hover {
+    text-decoration: underline;
+  }
+  #panel[data-page='resume'] .actions {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+    background: white;
+  }
+  :root,
+  body {
+    color-scheme: only light;
+    background: white !important;
+    print-color-adjust: exact;
+  }
+  #panel[data-page='resume'][open] {
+    color: #211d1b;
+    font-family: 'Kaiti SC', STKaiti, 'Songti SC', STSong, serif;
+    border-radius: 0;
+    font-size: 9.5pt;
+  }
+  #panel[data-page='resume'] section {
+    padding: 11mm 11mm 0;
+  }
+  #panel[data-page='resume'] .cv-id {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+  #panel[data-page='resume'] h2 {
+    font-size: 21pt;
+    margin: 0 0 1pt;
+    line-height: 1.15;
+    letter-spacing: 2pt;
+  }
+  .cv-id a {
+    color: #874526;
+    font:
+      9pt Georgia,
+      serif;
+  }
+  #panel[data-page='resume'] article {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    break-inside: auto;
+  }
+  #panel[data-page='resume'] h3 {
+    color: #713916;
+    font-size: 12pt;
+    margin: 3pt 0 1pt;
+    padding: 0 0 1pt;
+    border-bottom: 0.65pt solid #a76743;
+    line-height: 1.15;
+  }
+  .cv-head {
+    margin: 2pt 0 0.6pt;
+    line-height: 1.28;
+    flex-wrap: nowrap;
+  }
+  .cv-head h4 {
+    font-size: 10.5pt;
+  }
+  .cv-head h4 span {
+    font-size: 9.5pt;
+  }
+  .cv-head time {
+    font-size: 9pt;
+    color: #53483f;
+  }
+  #panel[data-page='resume'] ul,
+  #panel[data-page='resume'] .cv-entry ul {
+    margin: 0;
+    padding-left: 1.12em;
+  }
+  #panel[data-page='resume'] li,
+  #panel[data-page='resume'] article .cv-intro {
+    margin: 0.5pt 0 0;
+    color: #211d1b;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    text-align: justify;
+  }
+  #panel[data-page='resume'] article .cv-intro {
+    color: #5a4c41;
+    font-size: 9pt;
+  }
+  #panel[data-page='resume'] li::marker,
+  #panel[data-page='resume'] b,
+  #panel[data-page='resume'] .read-case {
+    color: #79401f;
+    font-weight: 700;
+  }
+}
 </style><link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xglover-hub.github.io/flow/">
 <meta name="author" content="林宇杰 Yujie Lin">
 <meta property="og:title" content="林宇杰 · Yujie Lin | 互动简历">
-<meta property="og:description" content="从中央财经大学出发，飞过滴滴与百度智能云，了解我的 AI 产品研究与商业分析经历。">
+<meta property="og:description" content="从中央财经大学出发，飞过滴滴与百度智能云，了解我的 AI 战略分析与商业分析经历。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://xglover-hub.github.io/flow/">
 <meta property="og:image" content="https://xglover-hub.github.io/flow/preview.jpg">
 <meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/space-SVWSIJDI.webp" as="image"><link rel="preload" href="assets/cufe-EUPSXWMV.webp" as="image" crossorigin="anonymous" fetchpriority="high">
 <style>body:not([data-stage]){background:#030916 url(assets/space-SVWSIJDI.webp) center/cover fixed}body:not([data-stage]) :is(header,main,footer){visibility:hidden}#first{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1rem;color:#e6ebfb;font:500 15px system-ui}#first b{font:600 30px Georgia,serif;color:#f2d195}#first a{color:#f2d195;text-decoration:underline}body[data-stage] #first{display:none}</style>
-</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>AI 产品　/　商业分析　/　战略研究</span><a href="./Yujie-Lin.pdf">直接查看一页简历 ↗</a></div>
+</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>投资学　/　AI 战略分析　/　AI 商业分析</span><a href="./Yujie-Lin.pdf">直接查看公开版简历 ↗</a></div>
 <div id="sky"></div><canvas id="world" aria-label="大陆全景。拖动旋转，滚轮或双指缩放，点击地标进入。到达后用左右键换站，点击物件了解经历"></canvas>
 <div id="pins"></div>
 <div id="realms" role="group" aria-label="选择一处地标"><span hidden id="planet-label"></span></div>
@@ -3348,4 +3542,4 @@ body:not(.fallback):not(.overview) header::before {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-BEBGNHFT.js"></script></body></html>
+<script defer src="./main-WCB3V2IM.js"></script></body></html>
