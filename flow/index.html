@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050812">
-<title>林宇杰 · Yujie Lin — 个人简历</title><meta name="description" content="中央财经大学投资学本科，滴滴与百度智能云 AI 战略分析实习。探索林宇杰的成长银河。">
+<title>林宇杰 · Yujie Lin — 个人简历</title><meta name="description" content="中央财经大学投资学本科，滴滴与百度智能云 AI 战略分析实习。探索林宇杰的成长之路。">
 <style>:root {
   color-scheme: dark;
   --p: 4.8vw;
@@ -3195,6 +3195,43 @@ body:not(.overview):not(.inspect) #info::before {
     transparent 70%
   );
 }
+
+/* Use the edge of the viewport to keep text legible against water and snow. */
+body:not(.fallback) #realms::before,
+body:not(.fallback):not(.overview) #world + #pins::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 17, 39, 0.54), transparent 15%, transparent 75%, rgba(4, 11, 29, 0.66)),
+    radial-gradient(ellipse at center, transparent 54%, rgba(8, 18, 41, 0.2));
+}
+body:not(.fallback) #world + #pins::after {
+  z-index: -1;
+}
+body:not(.fallback) header {
+  z-index: 5;
+  text-shadow: 0 1px 6px #0a1526;
+}
+body:not(.fallback) #world {
+  filter: contrast(1.073) saturate(1.105);
+}
+body:not(.fallback):not(.overview) header::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 17vh;
+  background: linear-gradient(180deg, #040e2291, transparent);
+  z-index: -1;
+}
+@media print {
+  body:not(.fallback) #world + #pins::after,
+  body:not(.fallback):not(.overview) header::before {
+    display: none;
+  }
+}
 </style><link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xglover-hub.github.io/flow/">
 <meta name="author" content="林宇杰 Yujie Lin">
@@ -3206,13 +3243,13 @@ body:not(.overview):not(.inspect) #info::before {
 <link rel="preload" href="assets/space-SVWSIJDI.webp" as="image"><link rel="preload" href="assets/cufe-EUPSXWMV.webp" as="image" crossorigin="anonymous" fetchpriority="high">
 <style>body:not([data-stage]){background:#030916 url(assets/space-SVWSIJDI.webp) center/cover fixed}body:not([data-stage]) :is(header,main,footer){visibility:hidden}#first{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1rem;color:#e6ebfb;font:500 15px system-ui}#first b{font:600 30px Georgia,serif;color:#f2d195}#first a{color:#f2d195;text-decoration:underline}body[data-stage] #first{display:none}</style>
 </head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>AI 产品　/　商业分析　/　战略研究</span><a href="./Yujie-Lin.pdf">直接查看一页简历 ↗</a></div>
-<div id="sky"></div><canvas id="world" aria-label="星系全景。拖动旋转，滚轮或双指缩放，点击岛屿进入。入岛后用左右键换岛，点击物件了解经历"></canvas>
+<div id="sky"></div><canvas id="world" aria-label="大陆全景。拖动旋转，滚轮或双指缩放，点击地标进入。到达后用左右键换站，点击物件了解经历"></canvas>
 <div id="pins"></div>
-<div id="realms" role="group" aria-label="选择一座岛"><span hidden id="planet-label"></span></div>
+<div id="realms" role="group" aria-label="选择一处地标"><span hidden id="planet-label"></span></div>
 <div id="compass">
   <button id="begin"><span></span>从中财出发 <b>↗</b></button>
-  <small class="wide">点击岛屿探索　·　拖动旋转　·　滚轮缩放</small>
-  <small class="narrow">轻触岛屿　·　拖动旋转　·　双指缩放</small>
+  <small class="wide">点击地标探索　·　拖动旋转　·　滚轮缩放</small>
+  <small class="narrow">轻触地标　·　拖动旋转　·　双指缩放</small>
   <div class="adjust"><button id="farther" aria-label="拉远">−</button><button id="north" aria-label="全景回正" title="全景回正"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 1v5m11 6h-5m-6 11v-5M1 12h5"/><circle cx="12" cy="12" r="2"/></svg></button><button id="nearer" aria-label="拉近">+</button></div>
 </div>
 <header>
@@ -3229,4 +3266,4 @@ body:not(.overview):not(.inspect) #info::before {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-BYJJYGXV.js"></script></body></html>
+<script defer src="./main-MYOT6ISO.js"></script></body></html>
