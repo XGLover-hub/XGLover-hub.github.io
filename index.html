@@ -308,8 +308,7 @@ nav {
   pointer-events: none;
   transition: opacity 0.25s;
 }
-.pin,
-.branch {
+.pin {
   position: absolute;
   pointer-events: auto;
   transform: translate(-50%, -50%);
@@ -356,9 +355,6 @@ nav {
 .pin:hover span,
 .pin:focus-visible span {
   opacity: 1;
-}
-.branch {
-  font-size: 12px;
 }
 
 #journey {
@@ -552,10 +548,6 @@ article {
   section {
     padding: 29px 23px;
   }
-  .branch {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
 
   .pin:before {
     font-size: 15px;
@@ -649,33 +641,6 @@ article {
     opacity: 1;
   }
 }
-.branch {
-  display: block;
-  text-align: center;
-  background: none;
-  backdrop-filter: none;
-  border: none;
-  padding: 0;
-  color: #f9efd8;
-}
-.branch img {
-  display: block;
-  margin: auto;
-  opacity: 0.84;
-  transition: transform 0.4s;
-}
-.branch span {
-  display: inline-block;
-  margin-top: 5px;
-  text-shadow: 0 1px 10px #030913;
-  letter-spacing: 0.1em;
-}
-.branch:hover img {
-  transform: scale(1.09);
-}
-.branch.home {
-  display: none;
-}
 .fallback #world {
   background-size: 52% auto;
   background-position: 84% center;
@@ -683,9 +648,6 @@ article {
   cursor: auto;
 }
 @media (max-width: 1024px) and (orientation: portrait) {
-  .branch img {
-    width: 19vw;
-  }
   .fallback #world {
     background-size: 92% auto;
     background-position: center 58%;
@@ -778,16 +740,6 @@ h1 {
     0 0 0 6px var(--accent),
     0 0 19px 4px color-mix(in srgb, var(--accent) 42%, transparent) !important;
 }
-.branch {
-  left: 34.5%;
-  top: 19.8%;
-}
-.branch img {
-  width: clamp(75px, 7.8vw, 142px);
-}
-.branch span {
-  font-size: 12px;
-}
 .pin:before {
   background: #0a121cd9;
   border: 1px solid #fff9dfeb;
@@ -846,13 +798,6 @@ h1 {
   #meta {
     font-size: 10px;
   }
-  .branch {
-    left: 83%;
-    top: 30%;
-  }
-  .branch span {
-    font-size: 10px;
-  }
   #explore {
     gap: 14px;
   }
@@ -869,9 +814,6 @@ h1 {
   #sub {
     margin-bottom: 11px;
   }
-  .branch {
-    top: 26%;
-  }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   #intro {
@@ -879,11 +821,6 @@ h1 {
   }
   #sub {
     margin-bottom: 16px;
-  }
-  .branch {
-    left: 41%;
-    top: 18%;
-    transform: translate(-50%, -50%) scale(0.77);
   }
 }
 /* Story mode keeps the subject and its light response in sight. */
@@ -1287,10 +1224,6 @@ footer {
   #sky img {
     object-position: 64% center;
   }
-  .branch {
-    top: 30.5%;
-    left: 84%;
-  }
   dialog[data-page='story'] section {
     padding: 24px 22px 28px;
   }
@@ -1336,9 +1269,6 @@ footer {
   #sub {
     margin-bottom: 14px;
   }
-  .branch {
-    top: 27%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1374,13 +1304,6 @@ footer {
   }
   #intro {
     max-width: 50vw;
-  }
-  .branch {
-    left: 81%;
-    top: 22%;
-  }
-  .branch img {
-    max-width: 16vh;
   }
   #tour {
     bottom: 7vh;
@@ -1577,6 +1500,91 @@ footer {
     margin-top: 4px;
   }
 }
+.neighbor {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 48%;
+  background: none;
+}
+.neighbor:focus-visible {
+  outline: 1px solid #ffda9c88;
+}
+.inspect .neighbor,
+.flying .neighbor {
+  visibility: hidden !important;
+}
+@media (orientation: landscape) {
+  #info {
+    top: 56%;
+    left: 4.65%;
+    width: 26.8vw;
+  }
+  #intro {
+    max-width: 20em;
+  }
+  h1 {
+    font-size: clamp(28px, 3.9vw, 78px);
+  }
+}
+
+#sub {
+  text-wrap: balance;
+}
+@media (orientation: landscape) and (min-width: 760px) and (max-width: 1080px) {
+  #sub {
+    font-size: clamp(12px, 1.24vw, 13.4px);
+  }
+}
+
+@media (orientation: portrait) and (min-width: 590px) and (max-width: 1024px) {
+  #info {
+    top: 9%;
+  }
+}
+@media (orientation: portrait) and (max-height: 823px) and (min-width: 385px) {
+  #intro {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-width: 955px) {
+  #meta {
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  #meta em {
+    width: 12px;
+  }
+  #station {
+    letter-spacing: 1px;
+  }
+}
+@media (orientation: landscape) and (max-width: 740px) {
+  #meta em,
+  #station,
+  #meta i {
+    display: none;
+  }
+  #info h1 {
+    font-size: 4vw;
+  }
+}
+.pilot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: zoom-in;
+  border-radius: 45%;
+  background: transparent;
+}
+.pilot:focus-visible {
+  outline: 1px solid var(--accent);
+}
+.inspect .pilot,
+.flying .pilot {
+  visibility: hidden !important;
+}
 </style><link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xglover-hub.github.io/">
 <meta name="author" content="林宇杰 Yujie Lin">
@@ -1602,4 +1610,4 @@ footer {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-FJH3SRSD.js"></script></body></html>
+<script defer src="./main-XIEMXWUK.js"></script></body></html>
