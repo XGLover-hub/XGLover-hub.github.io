@@ -3007,6 +3007,36 @@ body.fallback .folio-copy {
     flex-wrap: wrap;
   }
 }
+body:not([data-stage]) :is(header, main, footer, #world, #realms, #compass, #pins) {
+  visibility: hidden;
+}
+#first {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1rem;
+  background: radial-gradient(ellipse at 50% 35%, #15253e, #030916 76%);
+  color: #e6ebfb;
+  font: 500 15px system-ui;
+}
+#first b {
+  font: 600 30px Georgia, serif;
+  color: #f2d195;
+}
+#first a {
+  padding: 12px;
+  color: #f2d195;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#scene-status {
+  color: #c0c9df;
+  font-size: 13px;
+  letter-spacing: .08em;
+}
 #pins .pin,
 #pins .pilot {
   touch-action: none;
@@ -3240,9 +3270,9 @@ body:not(.fallback):not(.overview) header::before {
 <meta property="og:type" content="website"><meta property="og:url" content="https://xglover-hub.github.io/flow/">
 <meta property="og:image" content="https://xglover-hub.github.io/flow/preview.jpg">
 <meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/space-SVWSIJDI.webp" as="image"><link rel="preload" href="assets/cufe-EUPSXWMV.webp" as="image" crossorigin="anonymous" fetchpriority="high">
-<style>body:not([data-stage]){background:#030916 url(assets/space-SVWSIJDI.webp) center/cover fixed}body:not([data-stage]) :is(header,main,footer){visibility:hidden}#first{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1rem;color:#e6ebfb;font:500 15px system-ui}#first b{font:600 30px Georgia,serif;color:#f2d195}#first a{color:#f2d195;text-decoration:underline}body[data-stage] #first{display:none}</style>
-</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>AI 产品　/　商业分析　/　战略研究</span><a href="./Yujie-Lin.pdf">直接查看一页简历 ↗</a></div>
+<link rel="preload" href="assets/space-SVWSIJDI.webp" as="image"><link rel="preload" href="./main-75YXDMP4.js" as="script" fetchpriority="high">
+<style>#first{background:#030916 url(assets/space-SVWSIJDI.webp) center/cover}</style>
+</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>AI 产品　/　商业分析　/　战略研究</span><a href="./Yujie-Lin.pdf">直接查看一页简历 ↗</a><small id="scene-status">正在载入 3D 全景</small></div>
 <div id="sky"></div><canvas id="world" aria-label="大陆全景。拖动旋转，滚轮或双指缩放，点击地标进入。到达后用左右键换站，点击物件了解经历"></canvas>
 <div id="pins"></div>
 <div id="realms" role="group" aria-label="选择一处地标"><span hidden id="planet-label"></span></div>
@@ -3266,4 +3296,4 @@ body:not(.fallback):not(.overview) header::before {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-BEGECG4Z.js"></script></body></html>
+<script defer src="./main-75YXDMP4.js"></script></body></html>
