@@ -2580,14 +2580,16 @@ body[data-stage='5'] #info :is(#explore,#spike):hover {color:#fff5e1}
   }
 }
 
+#stations, body[data-stage='7']:not(.fallback) #info #explore,
 #acts, body[data-stage='6']:not(.fallback) #info #explore {display:none}
+body[data-stage='7']:not(.fallback) #stations,
 body[data-stage='6']:not(.fallback) #acts {
   display:flex; pointer-events:auto;
   align-items:center;
   gap:clamp(8px,1.32vw,22px);
   margin-left:-6px;
 }
-#acts button {
+:is(#acts,#stations) button {
   font-size:clamp(13px,1.04vw,16px);
   height:44px;
   min-width:45px;
@@ -2595,8 +2597,8 @@ body[data-stage='6']:not(.fallback) #acts {
   color:var(--accent);
   letter-spacing:.08em;
 }
-#acts button:hover, #acts button:focus-visible {color:white}
-body[data-stage='6'] #campus-views {width:max-content}
+:is(#acts,#stations) button:hover, :is(#acts,#stations) button:focus-visible {color:white}
+body[data-stage='7'] #campus-views, body[data-stage='6'] #campus-views {width:max-content}
 
 
 #recital[hidden], #recital [hidden], #swatches[hidden] + #tone,
@@ -2631,6 +2633,42 @@ body[data-panel] #recital, body:not(.inspect) #recital { display:none }
 @media (max-height:500px) and (orientation:landscape) {
   #recital {transform:none;right:var(--p);bottom:4vh}
   #octave button {padding:0;min-width:5.8vw;font-size:14px}
+}
+
+/* Only the active listening station opens a control panel. */
+#console-night[hidden],body[data-panel] #console-night,body:not(.inspect) #console-night {display:none}
+#console-night {
+  position:fixed;z-index:4;bottom:max(4vh, env(safe-area-inset-bottom));right:var(--p);
+  width:max-content;max-width:95vw;
+  border:1px solid #a8f8ef42;border-radius:18px;
+  background:linear-gradient(140deg,#0e1e31ed,#15132ceb);
+  box-shadow:0 6px 30px #0714244d;
+  backdrop-filter:blur(12px);
+  text-align:center;font-size:13px;
+  padding:11px 15px 4px;
+}
+#frequency {white-space:pre-line;color:#faf3df;line-height:1.5;letter-spacing:.04em}
+#frequency[data-side='0'] {color:#aef8ef}
+#frequency[data-side='1'] {color:#ffb4a5}
+#tuner {display:flex;justify-content:center;gap:8px}
+#tuner button {position:relative;min-width:54px;height:44px;font-size:13px;padding:0 8px;color:#86dfdc;letter-spacing:.08em}
+#tuner button[aria-pressed=true], #tuner button:hover {color:#fff}
+#tuner button[aria-pressed=true]::after {
+  content:'';position:absolute;bottom:4px;height:2px;border-radius:3px;left:25%;width:50%;
+  background:var(--accent);box-shadow:0 1px 9px var(--accent)
+}
+#tuner button:disabled {opacity:.52;cursor:wait}
+#console-night[data-act='1'] #tuner button:nth-child(2) {color:#ffac9d}
+@media(max-width:760px) and (orientation:portrait){
+  #console-night {right:50%;transform:translateX(50%);bottom:max(calc(3vh + 55px),calc(env(safe-area-inset-bottom) + 55px))}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #console-night {padding:5px 9px 1px;font-size:12px;max-width:53vw}
+  #tuner button {height:36px}
+}
+@media(max-width:365px){
+ #console-night {font-size:12px;padding:7px 7px 2px}
+ #stations {gap:4px}
 }
 /* Campus journal. The right half is a viewport of the original 3D canvas.
    The native dialog still owns the focus loop and Escape handling. */
@@ -3337,8 +3375,9 @@ body:not(.fallback):not(.overview) header::before {
 <button id="brand" aria-label="回到中财"><svg viewBox="0 0 46 40" width="46" fill="none"><g transform="rotate(-31 23 20)" stroke="currentColor"><ellipse cx="23" cy="20" rx="22" ry="6" stroke-width="1.8"/><circle cx="23" cy="20" r="12.7" stroke-width="2.4" stroke-dasharray="37 4 34 5"/></g><path fill="currentColor" d="M22 10 Q23 19 32 20 Q23 21 22 30 Q21 21 12 20 Q21 19 22 10 M37 0 Q38 5 43 6Q38 7 37 12Q36 7 31 6Q36 5 37 0"/></svg><strong>林宇杰</strong><span>Yujie Lin</span></button>
 <div class="tools"><button class="plain" id="sound" aria-label="开启环境音" title="环境音" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="moonlight" hidden aria-pressed="false" aria-label="月夜"><svg viewBox="0 0 24 24"><path d="M19.7 15.3A8.9 8.9 0 0 1 8.9 4.2a8.7 8.7 0 1 0 10.8 11.1Z M16 3v6 M13 6h6 M20 9v3 M18.5 10.5h3"/></svg>月夜</button><button id="inspect" title="近看场景" aria-label="近看场景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3 H3 V8 M16 3 H21 V8 M3 16 V21 H8 M16 21 H21 V16"/><circle cx="12" cy="12" r="3"/></svg><span>返回</span></button><button id="map" aria-label="成长星图"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-36 12 12)"/><path d="M19 1v5M16.5 3.5h5"/></svg><span>星图</span></button><button id="resume">个人简历 <b>↗</b></button></div>
 </header>
-<main id="info"><div id="meta"><em></em><span id="station"></span><i></i><span id="date"></span></div><h1 id="title"></h1><p id="sub"></p><p id="intro"></p><div class="places"><button id="explore"></button><div id="acts" role="group" aria-label="上台演出"><button value="1">开唱</button><button value="2">弹琴</button><button value="3">跳舞</button><button value="4">染发</button></div><button id="spike">接应 · 右翼扣球 <b>↗</b></button><button id="lap-start">一起跑一圈</button><button id="open-cv">查看简历 ↗</button><button id="bronze" aria-label="近看龙马担乾坤"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9 12 4 21 9 12 14Z M3 9v7l9 5 9-5V9 M12 14v7"/></svg>龙马近观</button></div></main>
+<main id="info"><div id="meta"><em></em><span id="station"></span><i></i><span id="date"></span></div><h1 id="title"></h1><p id="sub"></p><p id="intro"></p><div class="places"><button id="explore"></button><div id="stations" role="group" aria-label="夜频活动"><button value="1">辩论</button><button value="2">调酒</button><button value="3">桌游</button><button value="4">街机</button></div><div id="acts" role="group" aria-label="上台演出"><button value="1">开唱</button><button value="2">弹琴</button><button value="3">跳舞</button><button value="4">染发</button></div><button id="spike">接应 · 右翼扣球 <b>↗</b></button><button id="lap-start">一起跑一圈</button><button id="open-cv">查看简历 ↗</button><button id="bronze" aria-label="近看龙马担乾坤"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9 12 4 21 9 12 14Z M3 9v7l9 5 9-5V9 M12 14v7"/></svg>龙马近观</button></div></main>
 <div id="recital" hidden role="group" aria-label="剧场互动"><button id="score" aria-pressed="false">▷ 听旋律</button><div id="octave" hidden role="group" aria-label="弹奏七个音"></div><div id="swatches" hidden role="group" aria-label="选择发色"></div><span id="tone" aria-live="polite">原色 · 栗棕</span></div>
+<div id="console-night" hidden role="group" aria-label="夜频互动"><div id="frequency" role="status"></div><div id="tuner"></div></div>
 <div id="campus-views" hidden role="group" aria-label="切换校园机位"><button id="west-view" aria-label="上一个机位"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg></button><button id="angle" aria-live="polite">全岛</button><button id="east-view" aria-label="下一个机位"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div>
 <aside id="caption" hidden><small>中央财经大学　 /　 学院南路校区</small><strong>龙马担乾坤</strong><span>原作　韩美林　·　青铜　·　2000</span><p>拖动旋转　 ·　 双击回正</p></aside>
 <div id="lap-controls" hidden role="group" aria-label="沿海跑步"><span id="lap-status" role="status">沿海慢跑</span><span class="lap-rail"><i id="lap-progress"></i></span><button id="lap-play">暂停</button><button id="lap-end">结束</button></div>
@@ -3348,4 +3387,4 @@ body:not(.fallback):not(.overview) header::before {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-BEBGNHFT.js"></script></body></html>
+<script defer src="./main-57HX36YG.js"></script></body></html>
