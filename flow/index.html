@@ -2830,10 +2830,12 @@ body:is([data-stage='1'], [data-stage='2']) #pins .pin:is(:hover, :focus-visible
   --edge: max(14px, env(safe-area-inset-right));
 }
 #panel[data-page='resume']::backdrop {
-  background: #060c19d9;
-  backdrop-filter: blur(13px);
+  background: #21171b;
+  backdrop-filter: none;
 }
 #panel[data-page='resume'] section {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   width: 100%;
   padding: var(--top) max(9px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
@@ -3022,6 +3024,96 @@ body:is([data-stage='1'], [data-stage='2']) #pins .pin:is(:hover, :focus-visible
   .cv-sr,
   .cv-loading {
     display: none !important;
+  }
+}
+
+/* The document is opaque. Keep both decorative layers entirely behind it. */
+.cv-illumination {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 52%, #472d20, #21181e 70%, #14121a);
+  z-index: -1;
+}
+.cv-illumination canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.91;
+  transition: opacity 0.34s;
+}
+.cv-illumination.reading canvas {
+  opacity: 0.14;
+}
+.cv-illumination.reading canvas + canvas {
+  opacity: 0;
+}
+#cv-paper {
+  box-shadow:
+    0 0 0 1px #562f1b,
+    0 0 0 2px #f4d290,
+    0 0 19px #edaa4730,
+    0 12px 35px #13070744;
+}
+#cv-view.enlarged #cv-paper {
+  box-shadow: 0 5px 29px #0c070799;
+}
+#panel[data-page='resume'] #close,
+.cv-zoom {
+  border-color: #dcb7787d;
+  background: linear-gradient(140deg, #493227f2, #23191afc 76%);
+  box-shadow:
+    inset 0 1px 1px #ffdf9730,
+    0 2px 10px #1d0d0b52;
+  color: #f8d599;
+}
+#panel[data-page='resume'] #close {
+  z-index: 2;
+}
+#panel[data-page='resume'] #close:hover {
+  background: #57391f;
+  color: #fff1cb;
+}
+#cv-download {
+  color: #3d2212;
+  border: 1px solid #ffdf9c;
+  background: linear-gradient(115deg, #d59c51, #ffe6ac 44%, #e4b567);
+  box-shadow:
+    inset 0 0 0 2px #7e491f29,
+    0 2px 12px #110b0a30;
+  font-weight: 600;
+}
+#cv-download:hover {
+  background: #ffe6ae;
+}
+@media (min-width: 760px) {
+  .cv-tools::before,
+  .cv-tools::after {
+    content: '';
+    display: block;
+    height: 9px;
+    width: clamp(50px, 9vw, 166px);
+    background: linear-gradient(90deg, transparent, #d2a258ed);
+    clip-path: polygon(0 47%, 88% 43%, 92% 0%, 96% 40%, 100% 50%, 96% 60%, 92% 100%, 88% 57%, 0 53%);
+  }
+  .cv-tools::after {
+    transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-illumination canvas {
+    transition: none;
+  }
+}
+@media print {
+  .cv-illumination {
+    display: none !important;
+  }
+  #cv-paper {
+    box-shadow: none;
   }
 }
 /* Click a model to read its CV passage without covering the model or pausing the scene. */
@@ -3252,4 +3344,4 @@ body[data-panel='excerpt']::after {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-6IQWSWHZ.js"></script></body></html>
+<script defer src="./main-QVDMNAXT.js"></script></body></html>
