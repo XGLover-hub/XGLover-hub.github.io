@@ -2790,186 +2790,238 @@ body:not(.fallback):not(.overview) header::before {
     letter-spacing: 0.05em;
   }
 }
-/* One document, with the headings acting as links to the physical exhibits on screen. */
-.cv-id,
-.cv-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 12px;
+
+/* The three markers belong to the objects. There is no extra internship menu. */
+#info #explore[hidden] {
+  display: none;
 }
-.cv-head h4 {
+body:is([data-stage='1'], [data-stage='2']):not(.inspect, [data-panel]) #pins .pin::before {
+  opacity: 0.92;
+  border: 1.5px solid #fff;
+  width: 7px;
+  height: 7px;
+  box-shadow:
+    0 0 0 4px #0c142c54,
+    0 0 0 5px #fff7,
+    0 1px 9px #021028b0;
+}
+body:is([data-stage='1'], [data-stage='2']) #pins .pin:is(:hover, :focus-visible)::before {
+  transform: scale(1.32);
+}
+
+#panel[data-page='resume'][open] {
+  position: fixed;
+  inset: 0;
   margin: 0;
-  font-weight: 600;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+  color: #f5f4f0;
+  user-select: none;
+  --top: max(8px, env(safe-area-inset-top));
+  --edge: max(14px, env(safe-area-inset-right));
 }
-.cv-head span {
+#panel[data-page='resume']::backdrop {
+  background: #060c19d9;
+  backdrop-filter: blur(13px);
+}
+#panel[data-page='resume'] section {
+  height: 100%;
+  width: 100%;
+  padding: var(--top) max(9px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+    max(9px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: 42px minmax(0, 1fr);
+  gap: 9px;
+}
+#panel[data-page='resume'] #close {
+  position: absolute;
+  float: none;
+  width: 38px;
+  height: 38px;
+  top: calc(var(--top) + 2px);
+  right: var(--edge);
+  color: #f7f6f1;
+  font:
+    300 24px/1 system-ui,
+    sans-serif;
+  border: 1px solid #ffffff30;
+  background: #ffffff0b;
+}
+#panel[data-page='resume'] #close:hover {
+  background: #ffffff22;
+}
+.cv-tools,
+.cv-zoom,
+#cv-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.cv-tools {
+  font:
+    500 14px/1.1 'Helvetica Neue',
+    'PingFang SC',
+    system-ui,
+    sans-serif;
+  gap: 16px;
+}
+.cv-zoom {
+  height: 38px;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  background: #ffffff0b;
+  padding: 0 3px;
+  overflow: hidden;
+}
+.cv-zoom button {
+  height: 36px;
+  width: 38px;
+  color: inherit;
+  font-size: 21px;
+  border-radius: 24px;
   font-weight: 400;
 }
-.cv-head time {
+.cv-zoom button:enabled:hover {
+  background: #ffffff18;
+}
+.cv-zoom button:focus-visible {
+  outline-offset: -2px;
+}
+#cv-fit {
+  width: 56px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
+}
+#cv-download {
+  gap: 7px;
+  line-height: 1;
+  height: 38px;
+  padding: 0 17px;
+  font-size: 13px;
+  color: #201c18;
+  background: #f6d6a6;
+  border-radius: 24px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
-#panel[data-page='resume'] .cv-entry ul {
-  margin-block: 6px 0;
+#cv-download:hover {
+  background: #ffe8c7;
 }
-#panel[data-page='resume'] .cv-intro {
-  margin: 5px 0 0;
+#panel[data-page='resume'] .cv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+  margin: -1px;
 }
-.read-case {
-  font-weight: 600;
-  text-align: left;
+#cv-view {
+  position: relative;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: none;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff55 transparent;
+  outline-offset: -1px;
+  min-height: 0;
+  cursor: default;
 }
-@media screen {
-  #panel[data-page='resume'] {
-    width: min(810px, 94vw);
+#cv-paper {
+  margin: auto;
+  flex: none;
+  background: white;
+  cursor: zoom-in;
+}
+#cv-view.enlarged #cv-paper {
+  cursor: grab;
+}
+#cv-view.enlarged #cv-paper:active {
+  cursor: grabbing;
+}
+#cv-page {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.cv-loading {
+  margin: auto;
+  font-size: 14px;
+  color: #e3e7f2;
+}
+@media (max-width: 490px) {
+  #panel[data-page='resume'][open] {
+    --edge: max(9px, env(safe-area-inset-right));
   }
-  .cv-id {
-    margin-right: 40px;
-    padding-bottom: 18px;
-    font-size: 13px;
-    color: #c6cfdb;
+  .cv-tools {
+    justify-content: space-between;
+    padding-right: 49px;
+    gap: 4px;
   }
-  .cv-id h2 {
-    margin: 0;
-    font-family: 'Songti SC', serif;
-    color: white;
+  .cv-zoom button {
+    width: 35px;
   }
-  .cv-head span,
-  .cv-head time {
-    font-size: 13px;
-    color: #c6cfdb;
+  #cv-fit {
+    width: 46px;
+    font-size: 12px;
   }
-  .cv-head {
-    line-height: 1.75;
-    margin-top: 14px;
+  #cv-download {
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 5px;
   }
-  .cv-head h4 {
-    font-size: 16px;
+}
+@media (max-width: 350px) {
+  .cv-zoom button {
+    width: 30px;
   }
-  .cv-head h4 span {
-    display: inline-block;
+  #cv-download {
+    padding: 0 8px;
   }
-  #panel[data-page='resume'] h3 {
-    margin-top: 0;
-    color: #f6cc94;
-  }
-  #panel[data-page='resume'] b {
-    color: #e9edf2;
-    font-weight: 600;
-  }
-  #panel[data-page='resume'] li {
-    margin-block: 8px;
-  }
-  #panel[data-page='resume'] li::marker {
-    color: #728399;
-  }
-  .cv-intro {
-    font-size: 13px;
-    color: #adc1d0;
-  }
-  .read-case {
-    color: #f6cc94;
-  }
-  .read-case::after {
-    content: ' ↗';
-    font: 12px system-ui;
-  }
-  .read-case:hover {
-    text-decoration: underline;
-  }
-  #panel[data-page='resume'] .actions {
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  #cv-download svg {
+    display: none;
   }
 }
 @media print {
   @page {
     size: A4;
     margin: 0;
-    background: white;
   }
-  :root,
-  body {
-    color-scheme: only light;
-    background: white !important;
-    print-color-adjust: exact;
+  #panel[data-page='resume'][open],
+  #panel[data-page='resume'] section,
+  #cv-view,
+  #cv-paper {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    position: static !important;
   }
-  #panel[data-page='resume'][open] {
-    color: #211d1b;
-    font-family: 'Kaiti SC', STKaiti, 'Songti SC', STSong, serif;
-    border-radius: 0;
-    font-size: 9.5pt;
+  #cv-page {
+    width: 100%;
+    height: auto;
   }
-  #panel[data-page='resume'] section {
-    padding: 11mm 11mm 0;
-  }
-  #panel[data-page='resume'] .cv-id {
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
-  #panel[data-page='resume'] h2 {
-    font-size: 21pt;
-    margin: 0 0 1pt;
-    line-height: 1.15;
-    letter-spacing: 2pt;
-  }
-  .cv-id a {
-    color: #874526;
-    font:
-      9pt Georgia,
-      serif;
-  }
-  #panel[data-page='resume'] article {
-    padding: 0;
-    border: 0;
-    margin: 0;
-    break-inside: auto;
-  }
-  #panel[data-page='resume'] h3 {
-    color: #713916;
-    font-size: 12pt;
-    margin: 3pt 0 1pt;
-    padding: 0 0 1pt;
-    border-bottom: 0.65pt solid #a76743;
-    line-height: 1.15;
-  }
-  .cv-head {
-    margin: 2pt 0 0.6pt;
-    line-height: 1.28;
-    flex-wrap: nowrap;
-  }
-  .cv-head h4 {
-    font-size: 10.5pt;
-  }
-  .cv-head h4 span {
-    font-size: 9.5pt;
-  }
-  .cv-head time {
-    font-size: 9pt;
-    color: #53483f;
-  }
-  #panel[data-page='resume'] ul,
-  #panel[data-page='resume'] .cv-entry ul {
-    margin: 0;
-    padding-left: 1.12em;
-  }
-  #panel[data-page='resume'] li,
-  #panel[data-page='resume'] article .cv-intro {
-    margin: 0.5pt 0 0;
-    color: #211d1b;
-    font-size: 9.5pt;
-    line-height: 1.35;
-    text-align: justify;
-  }
-  #panel[data-page='resume'] article .cv-intro {
-    color: #5a4c41;
-    font-size: 9pt;
-  }
-  #panel[data-page='resume'] li::marker,
-  #panel[data-page='resume'] b,
-  #panel[data-page='resume'] .read-case {
-    color: #79401f;
-    font-weight: 700;
+  .cv-tools,
+  .cv-sr,
+  .cv-loading {
+    display: none !important;
   }
 }
 /* Click a model to read its CV passage without covering the model or pausing the scene. */
@@ -3096,22 +3148,12 @@ body[data-panel='excerpt']::after {
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
-#panel[data-page='excerpt'] :is(p + p, .scope) {
+#panel[data-page='excerpt'] p + p {
   margin-top: 0.6em;
 }
 #panel[data-page='excerpt'] strong {
   color: var(--accent);
   font-weight: 600;
-}
-#panel[data-page='excerpt'] .back-notes {
-  position: static;
-  align-self: flex-start;
-  padding: 12px 0;
-  background: none;
-  color: var(--accent);
-  font-size: 15px;
-  margin-top: 18px;
-  border: none;
 }
 @media (orientation: portrait) and (max-width: 1024px) {
   body[data-panel='excerpt']::after {
@@ -3174,6 +3216,7 @@ body[data-panel='excerpt']::after {
   }
 }
 </style><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/resume-413e6c1fab20.svg" as="image" fetchpriority="low">
 <link rel="canonical" href="https://xglover-hub.github.io/flow/">
 <meta name="author" content="林宇杰 Yujie Lin">
 <meta property="og:title" content="林宇杰 · Yujie Lin | 互动简历">
@@ -3209,4 +3252,4 @@ body[data-panel='excerpt']::after {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-LSAWCSHF.js"></script></body></html>
+<script defer src="./main-6IQWSWHZ.js"></script></body></html>
