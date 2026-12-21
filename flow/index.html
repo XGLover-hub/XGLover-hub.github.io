@@ -2458,14 +2458,16 @@ body[data-stage='5'] #info :is(#explore,#spike):hover {color:#fff5e1}
   }
 }
 
+#stations, body[data-stage='7']:not(.fallback) #info #explore,
 #acts, body[data-stage='6']:not(.fallback) #info #explore {display:none}
+body[data-stage='7']:not(.fallback) #stations,
 body[data-stage='6']:not(.fallback) #acts {
   display:flex; pointer-events:auto;
   align-items:center;
   gap:clamp(8px,1.32vw,22px);
   margin-left:-6px;
 }
-#acts button {
+:is(#acts,#stations) button {
   font-size:clamp(13px,1.04vw,16px);
   height:44px;
   min-width:45px;
@@ -2473,8 +2475,8 @@ body[data-stage='6']:not(.fallback) #acts {
   color:var(--accent);
   letter-spacing:.08em;
 }
-#acts button:hover, #acts button:focus-visible {color:white}
-body[data-stage='6'] #campus-views {width:max-content}
+:is(#acts,#stations) button:hover, :is(#acts,#stations) button:focus-visible {color:white}
+body[data-stage='7'] #campus-views, body[data-stage='6'] #campus-views {width:max-content}
 
 
 #recital[hidden], #recital [hidden], #swatches[hidden] + #tone,
@@ -2510,461 +2512,48 @@ body[data-panel] #recital, body:not(.inspect) #recital { display:none }
   #recital {transform:none;right:var(--p);bottom:4vh}
   #octave button {padding:0;min-width:5.8vw;font-size:14px}
 }
-/* Campus journal. The right half is a viewport of the original 3D canvas.
-   The native dialog still owns the focus loop and Escape handling. */
+
+/* Only the active listening station opens a control panel. */
+#console-night[hidden],body[data-panel] #console-night,body:not(.inspect) #console-night {display:none}
+#console-night {
+  position:fixed;z-index:4;bottom:max(4vh, env(safe-area-inset-bottom));right:var(--p);
+  width:max-content;max-width:95vw;
+  border:1px solid #a8f8ef42;border-radius:18px;
+  background:linear-gradient(140deg,#0e1e31ed,#15132ceb);
+  box-shadow:0 6px 30px #0714244d;
+  backdrop-filter:blur(12px);
+  text-align:center;font-size:13px;
+  padding:11px 15px 4px;
+}
+#frequency {white-space:pre-line;color:#faf3df;line-height:1.5;letter-spacing:.04em}
+#frequency[data-side='0'] {color:#aef8ef}
+#frequency[data-side='1'] {color:#ffb4a5}
+#tuner {display:flex;justify-content:center;gap:8px}
+#tuner button {position:relative;min-width:54px;height:44px;font-size:13px;padding:0 8px;color:#86dfdc;letter-spacing:.08em}
+#tuner button[aria-pressed=true], #tuner button:hover {color:#fff}
+#tuner button[aria-pressed=true]::after {
+  content:'';position:absolute;bottom:4px;height:2px;border-radius:3px;left:25%;width:50%;
+  background:var(--accent);box-shadow:0 1px 9px var(--accent)
+}
+#tuner button:disabled {opacity:.52;cursor:wait}
+#console-night[data-act='1'] #tuner button:nth-child(2) {color:#ffac9d}
+@media(max-width:760px) and (orientation:portrait){
+  #console-night {right:50%;transform:translateX(50%);bottom:max(calc(3vh + 55px),calc(env(safe-area-inset-bottom) + 55px))}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #console-night {padding:5px 9px 1px;font-size:12px;max-width:53vw}
+  #tuner button {height:36px}
+}
+@media(max-width:365px){
+ #console-night {font-size:12px;padding:7px 7px 2px}
+ #stations {gap:4px}
+}
 body[data-stage='0'] .pin span {
   font-weight: 400;
   letter-spacing: 0.045em;
   color: #ffe9c7;
   box-shadow: 0 0.5em 2em #02081360;
-}
-body[data-stage='0'] .pin span {
   transform: translateX(var(--offset, 0px));
-}
-#panel[data-campus] {
-  --ink: #fff0d7;
-  --paper: #d3d8db;
-  --hint: #a8b5bd;
-  --gold: #ecc081;
-  --line: #d5c49f36;
-  --literary: 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
-}
-#panel[data-campus] small {
-  display: flex;
-  gap: 0.85em;
-  align-items: center;
-  color: var(--gold);
-  letter-spacing: 0.115em;
-  font:
-    500 12px/1.55 'PingFang SC',
-    sans-serif;
-}
-#panel[data-campus] h2 {
-  color: var(--ink);
-  font-family: var(--literary);
-  font-weight: 600;
-  letter-spacing: 0.018em;
-}
-#panel[data-campus] p {
-  color: var(--paper);
-  text-align: justify;
-  text-wrap: pretty;
-}
-#panel[data-campus] #close {
-  background: #08142057;
-  border-color: #dacce040;
-  width: 42px;
-  height: 42px;
-  color: var(--ink);
-}
-#panel[data-campus] #close:hover {
-  color: var(--gold);
-  border-color: currentColor;
-}
-#panel[data-campus='directory'] {
-  background: linear-gradient(146deg, #102331f5, #08121dfc);
-  border: 1px solid #b8d7df35;
-  border-radius: 20px;
-}
-#panel[data-campus='directory'] .chapter-link {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 17px 0;
-  min-height: 66px;
-  border-color: var(--line);
-}
-#panel[data-campus='directory'] .chapter-link svg {
-  color: var(--gold);
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-  stroke-width: 1.35;
-}
-.chapter-link span strong,
-.chapter-link span em {
-  font-style: normal;
-  display: block;
-}
-.chapter-link span strong {
-  color: var(--ink);
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-}
-.chapter-link span em {
-  color: var(--hint);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.65;
-  margin-top: 2px;
-}
-.chapter-link:hover span strong,
-.chapter-link:focus-visible span strong {
-  color: var(--gold);
-}
-.chapter-link b i {
-  font-size: 10px;
-  font-style: normal;
-  color: #92c7b6;
-  letter-spacing: 0.06em;
-}
-#panel[data-campus='directory'] .actions {
-  margin-top: 16px;
-}
-#panel[data-campus='directory'] .cta {
-  background: #f6cd90;
-  color: #251c10;
-}
-#panel[data-campus='directory'] .ghost {
-  background: transparent;
-}
-body[data-study] :is(header, footer, #info, #pins) {
-  visibility: hidden;
-}
-body[data-study] #world {
-  --sky: #153347;
-  background:
-    radial-gradient(ellipse 29% 6% at 72% 77%, #05091065, transparent),
-    radial-gradient(ellipse 45% 69% at 74% 45%, var(--sky), transparent),
-    linear-gradient(118deg, #050911, #09131f 63%, #030811);
-}
-body[data-study='1'] #world {
-  --sky: #164249;
-}
-body[data-study='2'] #world {
-  --sky: #3c2732;
-}
-#panel[data-campus='detail'][open] {
-  display: block;
-  position: fixed;
-  inset: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-  border-radius: 0;
-  box-shadow: none;
-}
-#panel[data-campus='detail']::backdrop {
-  background: transparent;
-  backdrop-filter: none;
-}
-#panel[data-campus='detail'] #close {
-  position: absolute;
-  top: clamp(12px, 4vh, 44px);
-  right: 4vw;
-  float: none;
-}
-#panel[data-campus='detail'] section {
-  padding: 0;
-  display: grid;
-  grid-template-columns: 45% 55%;
-  align-items: center;
-  height: 100%;
-  position: relative;
-}
-.folio-copy {
-  max-height: 100%;
-  padding: 54px 1vw 54px 6.5vw;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  overscroll-behavior: contain;
-  max-width: 745px;
-  justify-self: center;
-}
-.folio-copy small svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 1.2;
-}
-#panel .folio-copy h2 {
-  font-size: clamp(28px, 2.72vw, 50px);
-  line-height: 1.35;
-  margin: 23px 0 16px;
-}
-#panel .folio-copy p {
-  font-size: clamp(14px, 1.1vw, 18px);
-  line-height: 1.94;
-  margin: 0;
-}
-.folio-copy .insight {
-  border-color: var(--line);
-  margin-top: clamp(21px, 4vh, 43px);
-  padding-top: clamp(21px, 3.5vh, 42px);
-}
-.folio-copy .insight h3 {
-  font-size: clamp(16px, 1.35vw, 22px);
-  letter-spacing: 0.02em;
-  font-weight: 500;
-  color: var(--ink);
-  margin: 0;
-}
-.folio-copy .modes {
-  gap: clamp(14px, 2.1vw, 42px);
-  margin: 10px 0 14px;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: nowrap;
-}
-.folio-copy .modes button {
-  padding: 11px 0;
-  min-height: 44px;
-  color: var(--hint);
-  border-radius: 0;
-  border: 0;
-  font: inherit;
-  font-size: clamp(13px, 1vw, 16px);
-  background: none;
-}
-.folio-copy .modes button[aria-pressed='true'] {
-  color: var(--gold);
-  box-shadow: 0 2px var(--gold);
-}
-
-#panel .folio-copy .insight p {
-  min-height: 5.8em;
-  color: #b5c6ce;
-}
-#panel .folio-copy .actions {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: clamp(22px, 4vh, 42px);
-}
-.folio-copy .actions button {
-  min-height: 44px;
-  letter-spacing: 0.065em;
-}
-.back-notes {
-  color: var(--hint);
-}
-.next-note {
-  color: var(--gold);
-}
-.folio-figure {
-  width: 100%;
-  height: min(93%, 58vw);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  padding: 3vh 4vw 5vh 2vw;
-  user-select: none;
-}
-.showpiece {
-  display: block;
-  grid-column: 1/-1;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
-  outline-offset: -3px;
-}
-.showpiece:active {
-  cursor: grabbing;
-}
-.figure-copy,
-.recenter {
-  display: flex;
-  align-items: center;
-  gap: 1vw;
-  font-size: 12px;
-  color: var(--hint);
-  font-weight: 400;
-}
-.figure-copy strong {
-  font-size: 14px;
-  color: var(--ink);
-  font-weight: 400;
-  letter-spacing: 0.045em;
-}
-.figure-copy > span:first-child {
-  color: var(--gold);
-  font: italic 14px Georgia;
-}
-.figure-state {
-  border-left: 1px solid var(--line);
-  padding-left: 1vw;
-}
-.recenter {
-  gap: 6px;
-  min-width: 48px;
-  min-height: 44px;
-  justify-content: end;
-}
-.recenter::before {
-  content: '拖动旋转';
-  padding-right: 0.6em;
-  color: var(--hint);
-  font-size: 11px;
-}
-@media (max-width: 580px) {
-  .figure-copy > span:first-child {
-    display: none;
-  }
-  .recenter::before {
-    padding-right: 0;
-    font-size: 10px;
-  }
-}
-@media (hover: hover) {
-  .folio-copy .modes button:not([aria-pressed='true']):hover {
-    color: var(--ink);
-  }
-}
-@media (hover: none) {
-  .folio-copy .modes button:hover:not([aria-pressed='true']) {
-    color: var(--hint);
-  }
-}
-.recenter svg {
-  height: 16px;
-  width: 16px;
-}
-#panel[data-campus='detail'] .recenter:hover {
-  color: var(--ink);
-}
-body.fallback #panel[data-campus='detail'] {
-  background: #070e19;
-}
-body.fallback #panel[data-campus='detail'] section {
-  display: flex;
-  justify-content: center;
-}
-body.fallback .folio-copy {
-  max-width: 650px;
-  padding: 65px 26px;
-}
-@media (max-width: 1024px) and (orientation: landscape) {
-  .folio-copy {
-    padding: 35px 0 35px 4vw;
-  }
-  .folio-figure {
-    height: 95%;
-    padding: 5vh 4vw 3vh 2vw;
-  }
-  .figure-state {
-    font-size: 11px;
-  }
-  .figure-copy > span:first-child {
-    display: none;
-  }
-  #panel .folio-copy h2 {
-    font-size: 25px;
-  }
-}
-@media (max-width: 1024px) and (orientation: portrait) {
-  #panel[data-campus='directory'] {
-    border-radius: 21px 21px 0 0;
-    max-height: 75dvh;
-  }
-  #panel[data-campus='detail'] section {
-    grid-template-columns: 100%;
-    grid-template-rows: min(42dvh, 81vw) 1fr;
-  }
-  #panel[data-campus='detail'] #close {
-    top: 12px;
-    right: 14px;
-  }
-  body[data-study] #world {
-    background: radial-gradient(ellipse 76% 31% at 50% 21%, var(--sky), #060d17);
-  }
-  .folio-figure {
-    grid-row: 1;
-    width: 100%;
-    height: 100%;
-    padding: 14px 6vw 0;
-  }
-  .folio-copy {
-    grid-row: 2;
-    align-self: start;
-    width: 100%;
-    height: 100%;
-    padding: 13px 6vw max(24px, env(safe-area-inset-bottom));
-    background: linear-gradient(#080f1900, #080f19 45%);
-    max-width: 690px;
-  }
-  .figure-copy {
-    gap: 10px;
-  }
-  .figure-copy > span:first-child {
-    font-size: 12px;
-  }
-  .figure-state {
-    padding-left: 10px;
-    font-size: 10px;
-  }
-  .figure-copy strong {
-    font-size: 12px;
-  }
-  #panel .folio-copy h2 {
-    font-size: clamp(24px, 5.7vw, 35px);
-    margin: 8px 0 10px;
-  }
-  #panel .folio-copy p {
-    font-size: clamp(14px, 2vw, 17px);
-    line-height: 1.75;
-  }
-  .folio-copy .insight {
-    padding-top: 17px;
-    margin-top: 16px;
-  }
-  .folio-copy .modes {
-    margin: 4px 0 10px;
-    gap: 22px;
-  }
-  #panel .folio-copy .actions {
-    margin-top: 6px;
-    padding-top: 4px;
-  }
-  .folio-copy small svg {
-    width: 17px;
-    height: 17px;
-  }
-  .folio-copy .actions button {
-    font-size: 13px;
-  }
-  #panel .folio-copy .insight p {
-    min-height: 5.6em;
-  }
-  body.fallback .folio-copy {
-    height: auto;
-    align-self: center;
-  }
-}
-@media (max-width: 370px), (max-width: 755px) and (orientation: landscape) {
-  .figure-copy > span:first-child {
-    display: none;
-  }
-  .folio-copy .modes {
-    gap: 12px;
-  }
-  .folio-copy .modes button {
-    font-size: 12px;
-  }
-  #panel[data-campus='directory'] .chapter-link {
-    gap: 9px;
-  }
-  .chapter-link span em {
-    font-size: 11px;
-  }
-  .figure-state {
-    display: none;
-  }
-}
-@media (max-width: 590px) and (orientation: landscape) {
-  #panel[data-campus='detail'] section {
-    grid-template-columns: 54% 46%;
-  }
-  .folio-copy .modes {
-    gap: 10px;
-    flex-wrap: wrap;
-  }
 }
 #pins .pin,
 #pins .pilot {
@@ -3201,130 +2790,6 @@ body:not(.fallback):not(.overview) header::before {
     letter-spacing: 0.05em;
   }
 }
-#panel[data-work] {
-  --ink: #fff4e6;
-  --gold: var(--accent);
-  --hint: #b4c0d0;
-  border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent);
-  background: linear-gradient(145deg, #182738f7, #08111efc 88%);
-}
-#panel[data-work] small {
-  font:
-    500 12px/1.5 'PingFang SC',
-    sans-serif;
-  color: var(--accent);
-  letter-spacing: 0.045em;
-}
-#panel[data-work] section > small {
-  display: block;
-  padding-right: 30px;
-}
-#panel[data-work] h2 {
-  margin-block: 13px;
-  font-family: 'Songti SC', STSong, serif;
-  color: var(--ink);
-  font-weight: 600;
-  text-wrap: balance;
-}
-#panel[data-work] .role {
-  color: var(--accent);
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-#panel[data-work] .chapter-link {
-  padding: 15px 0;
-}
-#panel[data-work] .chapter-link small {
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-#panel[data-work] .chapter-link strong {
-  letter-spacing: 0.012em;
-  line-height: 1.5;
-}
-#panel[data-work] .insight {
-  border-top: 1px solid #c4d7e82e;
-  padding: 16px 0 0;
-  margin: 16px 0 0;
-}
-#panel[data-work] .insight h3 {
-  color: #e4eaf0;
-  font-size: 14px;
-  margin: 0 0 10px;
-  font-weight: 500;
-}
-#panel[data-work] .modes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-}
-#panel[data-work] .modes button {
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid #c4d7e82e;
-  min-height: 40px;
-  padding: 6px 2px;
-}
-#panel[data-work] .modes button[aria-pressed='true'] {
-  border-bottom: 2px solid currentColor;
-  padding-bottom: 5px;
-  border-radius: 6px 6px 0 0;
-}
-#panel[data-work] .insight p {
-  color: #e2e9f2;
-  margin: 13px 0;
-}
-#panel[data-work] .case-result {
-  border-left: 2px solid var(--accent);
-  padding-left: 12px;
-  margin-top: 17px;
-}
-.sample-options {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 17px;
-}
-.sample-options button {
-  flex: 1;
-  border: 1px solid #ffffff26;
-  border-radius: 9px;
-  min-height: 44px;
-  font-size: 14px;
-  color: #c6cfdb;
-}
-.sample-options span {
-  font-size: 11px;
-  margin-left: 4px;
-  opacity: 0.83;
-}
-.sample-options [aria-pressed='true'] {
-  color: var(--accent);
-  background: #ffbb7712;
-  border-color: #ffbb7799;
-}
-#panel[data-work] .cta {
-  background: var(--accent);
-  color: #141d27;
-}
-@media (max-width: 1024px) and (orientation: portrait) {
-  #panel[data-work] {
-    max-height: 68dvh;
-  }
-  #panel[data-work] section {
-    padding: 21px 20px max(19px, env(safe-area-inset-bottom));
-  }
-  #panel[data-work] .chapter-link {
-    padding: 12px 0;
-  }
-  #panel[data-work] .chapter-link strong {
-    font-size: 15px;
-  }
-  #panel[data-work] h2 {
-    margin: 10px 0;
-    font-size: 22px;
-  }
-}
-
 /* One document, with the headings acting as links to the physical exhibits on screen. */
 .cv-id,
 .cv-head {
@@ -3507,6 +2972,207 @@ body:not(.fallback):not(.overview) header::before {
     font-weight: 700;
   }
 }
+/* Click a model to read its CV passage without covering the model or pausing the scene. */
+body[data-panel='excerpt'] :is(header, footer, #info, #caption, #pins .pilot, #campus-views) {
+  display: none !important;
+}
+body[data-panel='excerpt'] #pins .pin:not(:focus-visible) {
+  opacity: 0;
+}
+body[data-panel='excerpt'] #pins::after {
+  display: none;
+}
+body[data-panel='excerpt'] #world {
+  cursor: default;
+}
+body[data-panel='excerpt']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 29%,
+    #0d183061 40%,
+    #0d1830e8 55%,
+    #0d1830fb 68%,
+    #0d1830 100%
+  );
+}
+#panel[data-page='excerpt'] {
+  position: fixed;
+  z-index: 11;
+  inset: 0 0 0 auto;
+  width: 48vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fdfaff;
+  scrollbar-color: #93a5be60 transparent;
+  scrollbar-width: thin;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+#panel[data-page='excerpt'] section {
+  width: min(100%, 820px);
+  min-height: 100%;
+  margin: 0;
+  padding: max(64px, 7dvh) 4.5vw max(44px, 7dvh) 3.4vw;
+  display: flex;
+  flex-direction: column;
+}
+#panel[data-page='excerpt'] section > :first-child {
+  margin-top: auto;
+}
+#panel[data-page='excerpt'] section > :last-child {
+  margin-bottom: auto;
+}
+#panel[data-page='excerpt'] #close {
+  position: fixed;
+  top: max(20px, 3.5dvh);
+  right: 4.4vw;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #cad8ef55;
+  color: #eff5ff;
+  background: #0d1830e0;
+  font:
+    300 23px/1 system-ui,
+    sans-serif;
+}
+#panel[data-page='excerpt'] #close:hover {
+  background: #304260;
+}
+.cv-context {
+  color: var(--accent);
+  font-size: clamp(16px, 1.47vw, 22px);
+  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: 0.036em;
+  padding: 0 0 clamp(14px, 2.7dvh, 25px);
+  border-bottom: 1px solid #c8d3eb44;
+  text-wrap: pretty;
+}
+.cv-role {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 0;
+  font-size: clamp(14px, 1.16vw, 17px);
+  letter-spacing: 0.025em;
+  margin-top: 7px;
+  color: #e2e9f6;
+  font-weight: 400;
+}
+.cv-role span + span::before {
+  content: '｜';
+  margin: 0 0.6em;
+  color: #a2b5cc;
+}
+#panel[data-page='excerpt'] h2 {
+  font:
+    600 clamp(25px, 2.5vw, 38px) / 1.35 'Songti SC',
+    'STSong',
+    'Noto Serif CJK SC',
+    serif;
+  color: #fffafa;
+  letter-spacing: 0.026em;
+  margin: clamp(18px, 3.6dvh, 30px) 0 0.52em;
+  text-wrap: balance;
+}
+#panel[data-page='excerpt'] p {
+  font-size: clamp(16px, 1.39vw, 20px);
+  line-height: 1.88;
+  margin: 0;
+  color: #e7eef9;
+  font-weight: 400;
+  letter-spacing: 0.022em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#panel[data-page='excerpt'] :is(p + p, .scope) {
+  margin-top: 0.6em;
+}
+#panel[data-page='excerpt'] strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+#panel[data-page='excerpt'] .back-notes {
+  position: static;
+  align-self: flex-start;
+  padding: 12px 0;
+  background: none;
+  color: var(--accent);
+  font-size: 15px;
+  margin-top: 18px;
+  border: none;
+}
+@media (orientation: portrait) and (max-width: 1024px) {
+  body[data-panel='excerpt']::after {
+    background: linear-gradient(to bottom, transparent 24%, #0d183054 33%, #0d1830ed 43%, #0d1830 54%);
+  }
+  #panel[data-page='excerpt'] {
+    inset: auto 0 0;
+    width: 100%;
+    height: 59dvh;
+  }
+  #panel[data-page='excerpt'] section {
+    min-height: 0;
+    width: min(100%, 720px);
+    padding: 24px 6vw max(36px, env(safe-area-inset-bottom));
+    margin: 0 auto;
+  }
+  #panel[data-page='excerpt'] #close {
+    top: max(16px, env(safe-area-inset-top));
+    right: 5vw;
+    width: 40px;
+    height: 40px;
+  }
+  #panel[data-page='excerpt'] h2 {
+    margin: 16px 0 10px;
+    font-size: clamp(24px, 5.6vw, 30px);
+  }
+  #panel[data-page='excerpt'] p {
+    font-size: clamp(16px, 3.8vw, 18px);
+    line-height: 1.78;
+  }
+  .cv-context {
+    font-size: clamp(15px, 3.7vw, 19px);
+    padding-bottom: 13px;
+    letter-spacing: 0.01em;
+  }
+  .cv-role {
+    font-size: clamp(13px, 3.35vw, 16px);
+    letter-spacing: 0;
+    margin-top: 5px;
+  }
+  .cv-role span + span::before {
+    margin: 0 0.28em;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  #panel[data-page='excerpt'] section {
+    padding-block: 48px 28px;
+  }
+  #panel[data-page='excerpt'] #close {
+    top: 8px;
+    right: 2vw;
+  }
+  #panel[data-page='excerpt'] h2 {
+    font-size: 22px;
+    margin-block: 14px 10px;
+  }
+  #panel[data-page='excerpt'] p {
+    font-size: 15px;
+    line-height: 1.74;
+  }
+}
 </style><link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xglover-hub.github.io/flow/">
 <meta name="author" content="林宇杰 Yujie Lin">
@@ -3517,7 +3183,7 @@ body:not(.fallback):not(.overview) header::before {
 <meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/space-SVWSIJDI.webp" as="image"><link rel="preload" href="assets/cufe-EUPSXWMV.webp" as="image" crossorigin="anonymous" fetchpriority="high">
 <style>body:not([data-stage]){background:#030916 url(assets/space-SVWSIJDI.webp) center/cover fixed}body:not([data-stage]) :is(header,main,footer){visibility:hidden}#first{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1rem;color:#e6ebfb;font:500 15px system-ui}#first b{font:600 30px Georgia,serif;color:#f2d195}#first a{color:#f2d195;text-decoration:underline}body[data-stage] #first{display:none}</style>
-</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>投资学　/　AI 战略分析　/　AI 商业分析</span><a href="./Yujie-Lin.pdf">直接查看公开版简历 ↗</a></div>
+</head><body><div id="first"><b>林宇杰 · Yujie Lin</b><span>投资学　/　AI 战略分析　/　AI 商业分析</span><a href="./Yujie-Lin.pdf?cv=f0eb482d589d">直接查看原版简历 ↗</a></div>
 <div id="sky"></div><canvas id="world" aria-label="大陆全景。拖动旋转，滚轮或双指缩放，点击地标进入。到达后用左右键换站，点击物件了解经历"></canvas>
 <div id="pins"></div>
 <div id="realms" role="group" aria-label="选择一处地标"><span hidden id="planet-label"></span></div>
@@ -3531,8 +3197,9 @@ body:not(.fallback):not(.overview) header::before {
 <button id="brand" aria-label="回到中财"><svg viewBox="0 0 46 40" width="46" fill="none"><g transform="rotate(-31 23 20)" stroke="currentColor"><ellipse cx="23" cy="20" rx="22" ry="6" stroke-width="1.8"/><circle cx="23" cy="20" r="12.7" stroke-width="2.4" stroke-dasharray="37 4 34 5"/></g><path fill="currentColor" d="M22 10 Q23 19 32 20 Q23 21 22 30 Q21 21 12 20 Q21 19 22 10 M37 0 Q38 5 43 6Q38 7 37 12Q36 7 31 6Q36 5 37 0"/></svg><strong>林宇杰</strong><span>Yujie Lin</span></button>
 <div class="tools"><button class="plain" id="sound" aria-label="开启环境音" title="环境音" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="moonlight" hidden aria-pressed="false" aria-label="月夜"><svg viewBox="0 0 24 24"><path d="M19.7 15.3A8.9 8.9 0 0 1 8.9 4.2a8.7 8.7 0 1 0 10.8 11.1Z M16 3v6 M13 6h6 M20 9v3 M18.5 10.5h3"/></svg>月夜</button><button id="inspect" title="近看场景" aria-label="近看场景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3 H3 V8 M16 3 H21 V8 M3 16 V21 H8 M16 21 H21 V16"/><circle cx="12" cy="12" r="3"/></svg><span>返回</span></button><button id="map" aria-label="成长星图"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-36 12 12)"/><path d="M19 1v5M16.5 3.5h5"/></svg><span>星图</span></button><button id="resume">个人简历 <b>↗</b></button></div>
 </header>
-<main id="info"><div id="meta"><em></em><span id="station"></span><i></i><span id="date"></span></div><h1 id="title"></h1><p id="sub"></p><p id="intro"></p><div class="places"><button id="explore"></button><div id="acts" role="group" aria-label="上台演出"><button value="1">开唱</button><button value="2">弹琴</button><button value="3">跳舞</button><button value="4">染发</button></div><button id="spike">接应 · 右翼扣球 <b>↗</b></button><button id="lap-start">一起跑一圈</button><button id="open-cv">查看简历 ↗</button><button id="bronze" aria-label="近看龙马担乾坤"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9 12 4 21 9 12 14Z M3 9v7l9 5 9-5V9 M12 14v7"/></svg>龙马近观</button></div></main>
+<main id="info"><div id="meta"><em></em><span id="station"></span><i></i><span id="date"></span></div><h1 id="title"></h1><p id="sub"></p><p id="intro"></p><div class="places"><button id="explore"></button><div id="stations" role="group" aria-label="夜频活动"><button value="1">辩论</button><button value="2">调酒</button><button value="3">桌游</button><button value="4">街机</button></div><div id="acts" role="group" aria-label="上台演出"><button value="1">开唱</button><button value="2">弹琴</button><button value="3">跳舞</button><button value="4">染发</button></div><button id="spike">接应 · 右翼扣球 <b>↗</b></button><button id="lap-start">一起跑一圈</button><button id="open-cv">查看简历 ↗</button><button id="bronze" aria-label="近看龙马担乾坤"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9 12 4 21 9 12 14Z M3 9v7l9 5 9-5V9 M12 14v7"/></svg>龙马近观</button></div></main>
 <div id="recital" hidden role="group" aria-label="剧场互动"><button id="score" aria-pressed="false">▷ 听旋律</button><div id="octave" hidden role="group" aria-label="弹奏七个音"></div><div id="swatches" hidden role="group" aria-label="选择发色"></div><span id="tone" aria-live="polite">原色 · 栗棕</span></div>
+<div id="console-night" hidden role="group" aria-label="夜频互动"><div id="frequency" role="status"></div><div id="tuner"></div></div>
 <div id="campus-views" hidden role="group" aria-label="切换校园机位"><button id="west-view" aria-label="上一个机位"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg></button><button id="angle" aria-live="polite">全岛</button><button id="east-view" aria-label="下一个机位"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div>
 <aside id="caption" hidden><small>中央财经大学　 /　 学院南路校区</small><strong>龙马担乾坤</strong><span>原作　韩美林　·　青铜　·　2000</span><p>拖动旋转　 ·　 双击回正</p></aside>
 <div id="lap-controls" hidden role="group" aria-label="沿海跑步"><span id="lap-status" role="status">沿海慢跑</span><span class="lap-rail"><i id="lap-progress"></i></span><button id="lap-play">暂停</button><button id="lap-end">结束</button></div>
@@ -3542,4 +3209,4 @@ body:not(.fallback):not(.overview) header::before {
 <button id="tour"><span>▶</span> 自动漫游</button></footer>
 <dialog id="panel" aria-labelledby="heading"><button id="close" class="circle" aria-label="关闭">×</button><section></section></dialog>
 
-<script defer src="./main-WCB3V2IM.js"></script></body></html>
+<script defer src="./main-LSAWCSHF.js"></script></body></html>
